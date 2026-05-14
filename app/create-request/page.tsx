@@ -1,0 +1,7 @@
+"use client";
+import { useState } from "react";
+import { AppNav } from "@/components/nav";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function CreateRequest(){const [sent,setSent]=useState(false);return <div className="p-6 lg:flex gap-6"><AppNav/><main className="flex-1"><Card><CardContent className="space-y-4"><h1 className="text-2xl font-bold">Create Sample Request</h1><div className="grid md:grid-cols-2 gap-3">{['Patient name','Medical number','Age','Expected collection time'].map(p=><input key={p} placeholder={p} className="rounded-md border p-2"/>)}</div><div className="grid md:grid-cols-3 gap-3">{[['Sample type',['Liver Biopsy','Skin Tissue','Blood Sample','Tumor Tissue','Urine Sample']],['Required test',['Histopathology','Blood Chemistry','Microbiology','Genetic Test','Routine Lab Test']],['Priority',['Normal','Urgent','Critical']]].map(([label,opts])=><select key={label} className="rounded-md border p-2"><option>{label}</option>{(opts as string[]).map(o=><option key={o}>{o}</option>)}</select>)}</div><textarea placeholder="Medical notes" className="w-full rounded-md border p-2 h-28"/><Button onClick={()=>setSent(true)}>Send Request to Lab</Button>{sent&&<p className="rounded-lg bg-green-50 p-3 text-green-700">Lab has been notified and preparation checklist has been generated.</p>}</CardContent></Card></main></div>}

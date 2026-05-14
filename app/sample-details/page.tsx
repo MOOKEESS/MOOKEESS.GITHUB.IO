@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { AppNav } from "@/components/nav";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const events=["10:00 AM — Request created by doctor","10:05 AM — Lab notified","10:10 AM — Lab preparation started","10:20 AM — Sample collected","10:25 AM — QR code generated","10:40 AM — Sample received by lab","11:15 AM — Analysis started"];
+export default function Details(){const [status,setStatus]=useState('Under Analysis');return <div className="p-6 lg:flex gap-6"><AppNav/><main className="flex-1 space-y-4"><h1 className="text-2xl font-bold">Sample Details + Timeline</h1><Card><CardContent className="grid md:grid-cols-2 gap-3 text-sm"><p><b>Sample ID:</b> WTH-2026-1045</p><p><b>Patient medical number:</b> 1045</p><p><b>Sample type:</b> Liver Biopsy</p><p><b>Required test:</b> Histopathology</p><p><b>Priority:</b> Critical</p><p><b>Doctor:</b> Dr. Sarah Ahmed</p><p><b>Assigned lab:</b> Histopathology Lab</p><p><b>Current status:</b> {status}</p><p className="text-red-700"><b>Risk flag:</b> Time-sensitive and delay-prone</p></CardContent></Card><Card><CardContent><h2 className="font-semibold">Timeline</h2><div className="mt-3 border-l-2 border-blue-200 pl-4 space-y-3">{events.map(e=><p key={e} className="text-sm">{e}</p>)}</div><div className="mt-4 flex flex-wrap gap-2">{['Collected','In Transit','Received','Under Analysis','Completed'].map(s=><Button key={s} onClick={()=>setStatus(s)} className="bg-blue-600">{s==='Collected'?'Mark Collected':s}</Button>)}</div></CardContent></Card></main></div>}
